@@ -1,0 +1,16 @@
+# Line endings.
+#
+# Everything is stored and checked out with LF, on every platform. This is not
+# a style preference: `docker-entrypoint.sh` runs inside the Linux container,
+# and a CRLF shebang there fails with "no such file or directory" — a bug that
+# would only appear after cloning on Windows and running `docker compose up`.
+* text=auto eol=lf
+
+# Binary assets git must never touch.
+*.woff2 binary
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.webp   binary
+*.ico    binary
+*.db     binary
