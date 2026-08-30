@@ -1,0 +1,61 @@
+# Catchbook — the whole stack.
+#
+#   docker compose up -d
+#
+# There is no separate database service: Catchbook stores its data in SQLite,
+# which on a single-household Raspberry Pi means one less container, far less
+# RAM, and a backup that is a file copy.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: catchbook:latest
+    container_name: catchbook
+    restart: unless-stopped
+
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+
+      # Both the database file and the photos live under /app/data, so the single
+      # volume below is the complete backup surface.
+      DATABASE_URL: "file:/app/data/catchbook.db"
+      UPLOAD_DIR: "/app/data/uploads"
+      DATA_DIR: "/app/data"
+
+      # Set this to the address anglers actually use, e.g. https://catchbook.local
+      SITE_URL: "${SITE_URL:-http://localhost:3000}"
+
+      SESSION_COOKIE_NAME: "catchbook_session"
+      SESSION_DURATION_DAYS: "30"
+      MAX_UPLOAD_BYTES: "8388608"
+      MAX_PHOTOS_PER_CATCH: "8"
+      IMAGE_MAX_EDGE: "1600"
+      THUMB_MAX_EDGE: "480"
+
+      # Re-runs the (idempotent) species seed on every start. Set to "false" once
+      # you maintain the catalogue yourself.
+      SEED_ON_START: "${SEED_ON_START:-true}"
+
+    volumes:
+      # A bind mount rather than a named volume: on a Pi the whole application
+      # state is then a directory you can rsync, snapshot or copy to a USB stick.
+      - ./data:/app/data
+
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+    # Modest guard rails so a runaway upload cannot take the whole Pi down.
+    deploy:
+      resources:
+        limits:
+          memory: 1g

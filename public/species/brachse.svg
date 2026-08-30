@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="brachse-title">
+  <title id="brachse-title">Brachse (Abramis brama)</title>
+  <defs>
+    <linearGradient id="brachse-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef4f4"/>
+      <stop offset="100%" stop-color="#d7e4e6"/>
+    </linearGradient>
+    <linearGradient id="brachse-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4c4632"/>
+      <stop offset="52%" stop-color="#cfc49a"/>
+      <stop offset="100%" stop-color="#f4f1e8"/>
+    </linearGradient>
+    <clipPath id="bodyClip"><path d="M62,168 C94.5,92.6 138.6,76 178,76 C241.2,76 301.2,138 336,148 L336,188 C301.2,198 241.2,242 178,242 C138.6,242 94.5,225.7 62,168 Z"/></clipPath>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#brachse-water)"/>
+  <g opacity="0.5" stroke="#9fbcc0" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M28,58 q26,-9 52,0 t52,0"/>
+    <path d="M330,268 q26,-9 52,0 t52,0"/>
+  </g>
+
+  <g color="#4c4632">
+    <!-- fins are drawn behind the body so their bases disappear under it -->
+    <g fill="#6f6244" opacity="0.92">
+      <path d="M336,148 L418,106 Q392,168 418,230 L336,188 Q350,168 336,148 Z"/>
+      <path d="M214,90.0 Q235.8,40.0 242.6,40.0 Q263.0,48.0 282,90.0 Z"/>
+      
+      <path d="M222,228.4 Q253.4,274.4 263.2,274.4 Q292.6,267.0 320,228.4 Z"/>
+      
+    </g>
+
+    <path d="M62,168 C94.5,92.6 138.6,76 178,76 C241.2,76 301.2,138 336,148 L336,188 C301.2,198 241.2,242 178,242 C138.6,242 94.5,225.7 62,168 Z" fill="url(#brachse-body)"/>
+    
+    <path d="M62,168 C94.5,92.6 138.6,76 178,76 C241.2,76 301.2,138 336,148 L336,188 C301.2,198 241.2,242 178,242 C138.6,242 94.5,225.7 62,168 Z" fill="none" stroke="#4c4632" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- gill cover and lateral line -->
+    <path d="M133.9,99.3 q10,82.8 -4,147.2" fill="none" stroke="#4c4632" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M154.8,157.0 Q218,140.4 330,162" fill="none" stroke="#4c4632" stroke-opacity="0.28" stroke-width="1.6"/>
+
+    <ellipse cx="152.5" cy="193.2" rx="18.6" ry="9" fill="#6f6244" opacity="0.9" transform="rotate(22 152.5 193.2)"/>
+
+    
+
+    <circle cx="96.8" cy="136.7" r="8.5" fill="#f6f2e6"/>
+    <circle cx="96.8" cy="136.7" r="4.7" fill="#1b1f1a"/>
+    <circle cx="94.4" cy="134.2" r="1.5" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>

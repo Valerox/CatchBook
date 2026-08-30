@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="nase-title">
+  <title id="nase-title">Nase (Chondrostoma nasus)</title>
+  <defs>
+    <linearGradient id="nase-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef4f4"/>
+      <stop offset="100%" stop-color="#d7e4e6"/>
+    </linearGradient>
+    <linearGradient id="nase-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a5158"/>
+      <stop offset="52%" stop-color="#d5d8d2"/>
+      <stop offset="100%" stop-color="#f4f1e8"/>
+    </linearGradient>
+    <clipPath id="bodyClip"><path d="M54,168 C88.7,120.4 135.8,110 178,110 C243.6,110 305.9,141 342,150 L342,186 C305.9,195 243.6,216 178,216 C135.8,216 88.7,205.4 54,168 Z"/></clipPath>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#nase-water)"/>
+  <g opacity="0.5" stroke="#9fbcc0" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M28,58 q26,-9 52,0 t52,0"/>
+    <path d="M330,268 q26,-9 52,0 t52,0"/>
+  </g>
+
+  <g color="#4a5158">
+    <!-- fins are drawn behind the body so their bases disappear under it -->
+    <g fill="#b1553f" opacity="0.92">
+      <path d="M342,150 L418,112 Q394,168 418,224 L342,186 Q356,168 342,150 Z"/>
+      <path d="M176,114.4 Q197.1,70.4 203.7,70.4 Q223.5,77.5 242,114.4 Z"/>
+      
+      <path d="M274,195.6 Q291.3,227.6 296.7,227.6 Q312.9,222.5 328,195.6 Z"/>
+      
+    </g>
+
+    <path d="M54,168 C88.7,120.4 135.8,110 178,110 C243.6,110 305.9,141 342,150 L342,186 C305.9,195 243.6,216 178,216 C135.8,216 88.7,205.4 54,168 Z" fill="url(#nase-body)"/>
+    
+    <path d="M54,168 C88.7,120.4 135.8,110 178,110 C243.6,110 305.9,141 342,150 L342,186 C305.9,195 243.6,216 178,216 C135.8,216 88.7,205.4 54,168 Z" fill="none" stroke="#4a5158" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- gill cover and lateral line -->
+    <path d="M130.9,125.8 q10,52.2 -4,92.8" fill="none" stroke="#4a5158" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M153.2,161.0 Q218,150.6 336,162.6" fill="none" stroke="#4a5158" stroke-opacity="0.28" stroke-width="1.6"/>
+
+    <ellipse cx="150.7" cy="184.3" rx="19.8" ry="9" fill="#b1553f" opacity="0.9" transform="rotate(22 150.7 184.3)"/>
+
+    
+
+    <circle cx="91.2" cy="148.3" r="8.5" fill="#f6f2e6"/>
+    <circle cx="91.2" cy="148.3" r="4.7" fill="#1b1f1a"/>
+    <circle cx="88.8" cy="145.7" r="1.5" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>

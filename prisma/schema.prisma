@@ -1,0 +1,130 @@
+// Catchbook data model.
+//
+// Design notes:
+//  - Lengths are stored as integer millimetres, weights as integer grams. Integers
+//    keep record comparisons and tie-breaks exact (no float rounding) and are
+//    formatted to cm / kg in the presentation layer.
+//  - There are no denormalised record tables. Personal and community records are
+//    derived from `Catch` rows on read, so deleting a catch can never leave a
+//    stale record behind (see src/server/services/records.ts).
+//  - Species names/descriptions are stored per language so further locales can be
+//    added as columns or a translation table without touching the catch model.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  /// Stored lowercased; never exposed through any public API.
+  email        String   @unique
+  passwordHash String
+  /// The only publicly visible identity.
+  displayName  String   @unique
+  locale       String   @default("de")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  catches  Catch[]
+  sessions Session[]
+}
+
+model Session {
+  /// SHA-256 of the session token. The raw token only ever lives in the cookie.
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Region {
+  id        String   @id @default(cuid())
+  /// Stable machine code, e.g. "bavaria".
+  code      String   @unique
+  nameDe    String
+  nameEn    String
+  createdAt DateTime @default(now())
+
+  species FishSpecies[]
+}
+
+model FishSpecies {
+  id              String   @id @default(cuid())
+  /// URL identifier, e.g. "hecht".
+  slug            String   @unique
+  regionId        String
+  nameDe          String
+  nameEn          String
+  scientificName  String
+  descriptionDe   String
+  descriptionEn   String
+  /// Path relative to the public image root, e.g. "/species/hecht.svg".
+  image           String
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  region  Region  @relation(fields: [regionId], references: [id])
+  catches Catch[]
+
+  @@index([regionId])
+  @@index([active])
+}
+
+model Catch {
+  id       String @id @default(cuid())
+  userId   String
+  speciesId String
+
+  /// Date of the catch (time component unused, stored at UTC midnight).
+  caughtAt    DateTime
+  /// Optional. Millimetres. A catch without a length can never be a length record.
+  lengthMm    Int?
+  /// Optional. Grams. A catch without a weight can never be a weight record.
+  weightG     Int?
+  /// Private to the owner — never returned by public queries.
+  location    String?
+  /// Private to the owner — never returned by public queries.
+  privateNote String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  species FishSpecies @relation(fields: [speciesId], references: [id])
+  photos  CatchPhoto[]
+
+  @@index([userId, caughtAt])
+  @@index([userId, speciesId])
+  // Leaderboard lookups: "biggest by species".
+  @@index([speciesId, lengthMm])
+  @@index([speciesId, weightG])
+}
+
+model CatchPhoto {
+  id      String @id @default(cuid())
+  catchId String
+  /// Storage key relative to the upload root, e.g. "2026/08/abc123.webp".
+  path      String
+  /// Storage key of the generated thumbnail.
+  thumbPath String
+  width     Int
+  height    Int
+  /// 0 = cover photo.
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  catch Catch @relation(fields: [catchId], references: [id], onDelete: Cascade)
+
+  @@index([catchId, sortOrder])
+}

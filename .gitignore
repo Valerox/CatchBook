@@ -1,0 +1,35 @@
+# Dependencies
+node_modules
+
+# Next.js
+.next
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Generated Prisma client (recreated by `npm run db:generate`)
+/src/generated
+
+# Local database files
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm
+
+# Application data: SQLite database and uploaded photos
+/data
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Test and scratch output
+tests/.tmp
+/scratch
+.smoke-*
+
+# Editors / OS
+.DS_Store
+*.log
+.vscode
+.idea

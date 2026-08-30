@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="wels-title">
+  <title id="wels-title">Wels (Silurus glanis)</title>
+  <defs>
+    <linearGradient id="wels-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef4f4"/>
+      <stop offset="100%" stop-color="#d7e4e6"/>
+    </linearGradient>
+    <linearGradient id="wels-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2a24"/>
+      <stop offset="52%" stop-color="#8a8168"/>
+      <stop offset="100%" stop-color="#f4f1e8"/>
+    </linearGradient>
+    <clipPath id="bodyClip"><path d="M44,168 C65.8,122.1 95.5,112 122,112 C222,112 317,147 372,154 L372,182 C317,189 222,220 122,220 C95.5,220 65.8,208.6 44,168 Z"/></clipPath>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#wels-water)"/>
+  <g opacity="0.5" stroke="#9fbcc0" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M28,58 q26,-9 52,0 t52,0"/>
+    <path d="M330,268 q26,-9 52,0 t52,0"/>
+  </g>
+
+  <g color="#2c2a24">
+    <!-- fins are drawn behind the body so their bases disappear under it -->
+    <g fill="#5b5445" opacity="0.92">
+      <path d="M372,154 Q430,136 430,168 Q430,200 372,182 Z"/>
+      <path d="M150,118.1 Q162.8,92.1 166.8,92.1 Q178.8,96.3 190,118.1 Z"/>
+      
+      <path d="M230,204.3 Q275.4,234.3 289.6,234.3 Q332.2,229.5 372,204.3 Z"/>
+      
+    </g>
+
+    <path d="M44,168 C65.8,122.1 95.5,112 122,112 C222,112 317,147 372,154 L372,182 C317,189 222,220 122,220 C95.5,220 65.8,208.6 44,168 Z" fill="url(#wels-body)"/>
+    
+    <path d="M44,168 C65.8,122.1 95.5,112 122,112 C222,112 317,147 372,154 L372,182 C317,189 222,220 122,220 C95.5,220 65.8,208.6 44,168 Z" fill="none" stroke="#2c2a24" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- gill cover and lateral line -->
+    <path d="M92.4,127.6 q10,50.4 -4,89.6" fill="none" stroke="#2c2a24" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M106.4,161.3 Q162,151.2 366,163.8" fill="none" stroke="#2c2a24" stroke-opacity="0.28" stroke-width="1.6"/>
+
+    <ellipse cx="104.8" cy="185.7" rx="12.5" ry="9" fill="#5b5445" opacity="0.9" transform="rotate(22 104.8 185.7)"/>
+
+    
+
+    <circle cx="67.4" cy="149.0" r="5" fill="#f6f2e6"/>
+    <circle cx="67.4" cy="149.0" r="2.8" fill="#1b1f1a"/>
+    <circle cx="66" cy="147.5" r="0.9" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>

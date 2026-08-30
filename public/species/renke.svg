@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="renke-title">
+  <title id="renke-title">Renke (Coregonus lavaretus)</title>
+  <defs>
+    <linearGradient id="renke-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef4f4"/>
+      <stop offset="100%" stop-color="#d7e4e6"/>
+    </linearGradient>
+    <linearGradient id="renke-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5b6a74"/>
+      <stop offset="52%" stop-color="#e6ebee"/>
+      <stop offset="100%" stop-color="#f4f1e8"/>
+    </linearGradient>
+    <clipPath id="bodyClip"><path d="M56,168 C90.2,128.6 136.5,120 178,120 C244.4,120 307.5,144 344,152 L344,184 C307.5,192 244.4,208 178,208 C136.5,208 90.2,199.2 56,168 Z"/></clipPath>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#renke-water)"/>
+  <g opacity="0.5" stroke="#9fbcc0" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M28,58 q26,-9 52,0 t52,0"/>
+    <path d="M330,268 q26,-9 52,0 t52,0"/>
+  </g>
+
+  <g color="#5b6a74">
+    <!-- fins are drawn behind the body so their bases disappear under it -->
+    <g fill="#8e9aa2" opacity="0.92">
+      <path d="M344,152 L418,114 Q396,168 418,222 L344,184 Q358,168 344,152 Z"/>
+      <path d="M178,123.9 Q196.6,85.9 202.4,85.9 Q219.8,92 236,123.9 Z"/>
+      
+      <path d="M284,188.8 Q300,216.8 305,216.8 Q320,212.3 334,188.8 Z"/>
+      <ellipse cx="310" cy="144.2" rx="13" ry="6" fill="#8e9aa2" opacity="0.85"/>
+    </g>
+
+    <path d="M56,168 C90.2,128.6 136.5,120 178,120 C244.4,120 307.5,144 344,152 L344,184 C307.5,192 244.4,208 178,208 C136.5,208 90.2,199.2 56,168 Z" fill="url(#renke-body)"/>
+    
+    <path d="M56,168 C90.2,128.6 136.5,120 178,120 C244.4,120 307.5,144 344,152 L344,184 C307.5,192 244.4,208 178,208 C136.5,208 90.2,199.2 56,168 Z" fill="none" stroke="#5b6a74" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- gill cover and lateral line -->
+    <path d="M131.6,133.7 q10,43.2 -4,76.8" fill="none" stroke="#5b6a74" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M153.6,162.2 Q218,153.6 338,163.2" fill="none" stroke="#5b6a74" stroke-opacity="0.28" stroke-width="1.6"/>
+
+    <ellipse cx="151.2" cy="181.6" rx="19.5" ry="9" fill="#8e9aa2" opacity="0.9" transform="rotate(22 151.2 181.6)"/>
+
+    
+
+    <circle cx="92.6" cy="151.7" r="8.5" fill="#f6f2e6"/>
+    <circle cx="92.6" cy="151.7" r="4.7" fill="#1b1f1a"/>
+    <circle cx="90.2" cy="149.1" r="1.5" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>

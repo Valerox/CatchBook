@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.gitignore
+data
+scratch
+tests/.tmp
+prisma/dev.db
+prisma/dev.db-journal
+prisma/shadow.db
+*.log
+.env
+.env.local
+README.md

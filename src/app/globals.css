@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+/*
+ * Catchbook design tokens.
+ *
+ * Taken from the Claude Design mockups (Catchbook UI, Login / Fischarten /
+ * Fang hinzufügen / Fangdetail / Profil). Deep navy on a cool slate ground,
+ * Manrope throughout. Every colour used in the app is declared here, so a
+ * rebrand is a change to this block alone.
+ */
+
+/*
+ * Manrope is self-hosted rather than pulled from Google Fonts: the app has to
+ * work on a Raspberry Pi with no outbound internet, and a webfont request to a
+ * third party is exactly the kind of dependency this project avoids. It is a
+ * variable font, so these two files cover weights 400–800.
+ */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  /* Brand navy — the primary action colour and the dark panels */
+  --color-navy-50: #eef2f7;
+  --color-navy-100: #dbe4ee;
+  --color-navy-200: #c9d5df;
+  --color-navy-300: #7f97b4;
+  --color-navy-400: #4a6b93;
+  --color-navy-500: #2c5480;
+  --color-navy-600: #274c77;
+  --color-navy-700: #1d3a5c;
+  --color-navy-800: #182f4a;
+  --color-navy-900: #141b22;
+
+  /* Slate — text and quiet UI */
+  --color-slate-400: #b9c5ce;
+  --color-slate-500: #6e7a85;
+  --color-slate-600: #68757f;
+  --color-slate-700: #5a6672;
+  --color-slate-800: #4c5a66;
+  --color-slate-900: #3c4a57;
+
+  /* Surfaces and lines, from lightest to strongest */
+  --color-surface: #ffffff;
+  --color-surface-soft: #f7f9fa;
+  --color-surface-sunken: #eff2f5;
+  --color-surface-tint: #e7ecef;
+  --color-surface-tint-strong: #dee6eb;
+  --color-line: #dce3e8;
+  --color-line-strong: #c9d3db;
+
+  /* Ink */
+  --color-ink: #12171c;
+  --color-ink-soft: #3c4a57;
+
+  /* One accent, used only for positive confirmations */
+  --color-success: #3e8e6b;
+  --color-danger: #b3261e;
+
+  --font-sans: "Manrope", "Helvetica Neue", Helvetica, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  --radius-card: 14px;
+  --radius-field: 10px;
+
+  --shadow-card: 0 1px 2px rgb(18 23 28 / 0.05);
+  --shadow-raised: 0 2px 8px -4px rgb(18 23 28 / 0.16);
+  --shadow-action: 0 8px 18px -8px rgb(39 76 119 / 0.6);
+
+  --animate-rise: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface-sunken);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+
+  /* A single, consistent focus treatment everywhere, including custom controls. */
+  :focus-visible {
+    outline: 2px solid var(--color-navy-600);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::placeholder {
+    color: var(--color-slate-500);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .cb-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* The quiet, tinted panel used for stat tiles and measurement blocks. */
+  .cb-tile {
+    background-color: var(--color-surface-tint);
+    border: 1px solid var(--color-surface-tint-strong);
+    border-radius: 12px;
+  }
+
+  .cb-field {
+    width: 100%;
+    border-radius: var(--radius-field);
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    padding: 0.6875rem 0.8125rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .cb-field:hover {
+    border-color: var(--color-line-strong);
+  }
+
+  .cb-field:focus {
+    outline: none;
+    border-color: var(--color-navy-600);
+    box-shadow: 0 0 0 3px rgb(39 76 119 / 0.16);
+  }
+
+  .cb-field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  .cb-field[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgb(179 38 30 / 0.15);
+  }
+
+  .cb-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-slate-800);
+    margin-bottom: 0.375rem;
+  }
+
+  /* The small uppercase caption above a value, as used on the mockups. */
+  .cb-caption {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-slate-600);
+  }
+
+  .cb-hint {
+    font-size: 0.78125rem;
+    font-weight: 500;
+    color: var(--color-slate-600);
+    margin-top: 0.375rem;
+  }
+
+  .cb-error {
+    font-size: 0.78125rem;
+    font-weight: 600;
+    color: var(--color-danger);
+    margin-top: 0.375rem;
+  }
+
+  /* Filter pill (Alle / Gefangen / Offen). */
+  .cb-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 99px;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    padding: 0.4375rem 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-slate-800);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .cb-chip:hover {
+    background-color: var(--color-surface-tint);
+    color: var(--color-navy-600);
+  }
+
+  .cb-chip[aria-pressed="true"],
+  .cb-chip[data-active="true"] {
+    background-color: var(--color-navy-600);
+    border-color: var(--color-navy-600);
+    color: #fff;
+  }
+
+  /* The diagonal hatch used behind hero panels on the mockups. */
+  .cb-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(255 255 255 / 0.05) 0px,
+      rgb(255 255 255 / 0.05) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  }
+
+  /* Placeholder texture for image slots that have no photo yet. */
+  .cb-hatch-light {
+    background-color: var(--color-surface-tint);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(18 23 28 / 0.045) 0px,
+      rgb(18 23 28 / 0.045) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  }
+
+  /* Keeps content clear of the fixed mobile tab bar. */
+  .cb-tabbar-gap {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 768px) {
+    .cb-tabbar-gap {
+      padding-bottom: 0;
+    }
+  }
+}

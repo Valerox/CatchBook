@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="aal-title">
+  <title id="aal-title">Aal (Anguilla anguilla)</title>
+  <defs>
+    <linearGradient id="aal-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef4f4"/>
+      <stop offset="100%" stop-color="#d7e4e6"/>
+    </linearGradient>
+    <linearGradient id="aal-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b2f24"/>
+      <stop offset="52%" stop-color="#9c9a72"/>
+      <stop offset="100%" stop-color="#f4f1e8"/>
+    </linearGradient>
+    <clipPath id="bodyClip"><path d="M40,168 C70.8,148.3 112.6,144 150,144 C246.8,144 338.8,150 392,156 L392,180 C338.8,186 246.8,190 150,190 C112.6,190 70.8,185.2 40,168 Z"/></clipPath>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#aal-water)"/>
+  <g opacity="0.5" stroke="#9fbcc0" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M28,58 q26,-9 52,0 t52,0"/>
+    <path d="M330,268 q26,-9 52,0 t52,0"/>
+  </g>
+
+  <g color="#2b2f24">
+    <!-- fins are drawn behind the body so their bases disappear under it -->
+    <g fill="#5a5c42" opacity="0.92">
+      <path d="M392,156 Q430,154 430,168 Q430,182 392,180 Z"/>
+      <path d="M150,146.7 Q227.4,130.7 251.6,130.7 Q324.2,133.3 392,146.7 Z"/>
+      
+      <path d="M210,185.3 Q268.2,199.3 286.4,199.3 Q341.0,197.1 392,185.3 Z"/>
+      
+    </g>
+
+    <path d="M40,168 C70.8,148.3 112.6,144 150,144 C246.8,144 338.8,150 392,156 L392,180 C338.8,186 246.8,190 150,190 C112.6,190 70.8,185.2 40,168 Z" fill="url(#aal-body)"/>
+    
+    <path d="M40,168 C70.8,148.3 112.6,144 150,144 C246.8,144 338.8,150 392,156 L392,180 C338.8,186 246.8,190 150,190 C112.6,190 70.8,185.2 40,168 Z" fill="none" stroke="#2b2f24" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- gill cover and lateral line -->
+    <path d="M108.2,152.6 q10,21.6 -4,38.4" fill="none" stroke="#2b2f24" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M128,165.1 Q190,160.8 386,164.4" fill="none" stroke="#2b2f24" stroke-opacity="0.28" stroke-width="1.6"/>
+
+    <ellipse cx="125.8" cy="175.5" rx="17.6" ry="9" fill="#5a5c42" opacity="0.9" transform="rotate(22 125.8 175.5)"/>
+
+    
+
+    <circle cx="73" cy="159.8" r="5" fill="#f6f2e6"/>
+    <circle cx="73" cy="159.8" r="2.8" fill="#1b1f1a"/>
+    <circle cx="71.6" cy="158.3" r="0.9" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>

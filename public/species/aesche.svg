@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="aesche-title">
+  <title id="aesche-title">Äsche (Thymallus thymallus)</title>
+  <defs>
+    <linearGradient id="aesche-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef4f4"/>
+      <stop offset="100%" stop-color="#d7e4e6"/>
+    </linearGradient>
+    <linearGradient id="aesche-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4b5566"/>
+      <stop offset="52%" stop-color="#cfd4dc"/>
+      <stop offset="100%" stop-color="#f4f1e8"/>
+    </linearGradient>
+    <clipPath id="bodyClip"><path d="M54,168 C89.3,127 137.2,118 180,118 C245.6,118 307.9,142.5 344,151 L344,185 C307.9,193.5 245.6,210 180,210 C137.2,210 89.3,200.8 54,168 Z"/></clipPath>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#aesche-water)"/>
+  <g opacity="0.5" stroke="#9fbcc0" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M28,58 q26,-9 52,0 t52,0"/>
+    <path d="M330,268 q26,-9 52,0 t52,0"/>
+  </g>
+
+  <g color="#4b5566">
+    <!-- fins are drawn behind the body so their bases disappear under it -->
+    <g fill="#7d6b96" opacity="0.92">
+      <path d="M344,151 L418,116 Q402,168 418,220 L344,185 Q358,168 344,151 Z"/>
+      <path d="M150,125.2 Q184.6,51.2 195.4,51.2 Q227.8,63.1 258,125.2 Z"/>
+      
+      <path d="M284,190.2 Q299.4,218.2 304.2,218.2 Q318.6,213.7 332,190.2 Z"/>
+      <ellipse cx="310" cy="143.2" rx="13" ry="6" fill="#7d6b96" opacity="0.85"/>
+    </g>
+
+    <path d="M54,168 C89.3,127 137.2,118 180,118 C245.6,118 307.9,142.5 344,151 L344,185 C307.9,193.5 245.6,210 180,210 C137.2,210 89.3,200.8 54,168 Z" fill="url(#aesche-body)"/>
+    <g clip-path="url(#bodyClip)"><circle cx="176.6" cy="164.8" r="2.8" fill="#16241c" opacity="0.4"/><circle cx="306.7" cy="166.0" r="3.5" fill="#16241c" opacity="0.4"/><circle cx="298.8" cy="167.6" r="2.7" fill="#16241c" opacity="0.4"/><circle cx="175.1" cy="149.3" r="3.6" fill="#16241c" opacity="0.4"/><circle cx="280.6" cy="183.2" r="4.5" fill="#16241c" opacity="0.4"/><circle cx="121.0" cy="156.9" r="4.5" fill="#16241c" opacity="0.4"/><circle cx="223.7" cy="150.5" r="4.7" fill="#16241c" opacity="0.4"/><circle cx="262.2" cy="157.8" r="4.3" fill="#16241c" opacity="0.4"/><circle cx="317.9" cy="168.7" r="2.7" fill="#16241c" opacity="0.4"/><circle cx="163.7" cy="140.2" r="4.1" fill="#16241c" opacity="0.4"/><circle cx="211.6" cy="193.8" r="3.6" fill="#16241c" opacity="0.4"/><circle cx="132.0" cy="178.5" r="2.8" fill="#16241c" opacity="0.4"/><circle cx="168.6" cy="178.1" r="3.7" fill="#16241c" opacity="0.4"/><circle cx="236.6" cy="175.3" r="3.1" fill="#16241c" opacity="0.4"/><circle cx="200.1" cy="195.8" r="2.8" fill="#16241c" opacity="0.4"/><circle cx="177.6" cy="168.9" r="4.4" fill="#16241c" opacity="0.4"/><circle cx="195.7" cy="182.9" r="3.5" fill="#16241c" opacity="0.4"/><circle cx="263.2" cy="148.1" r="2.5" fill="#16241c" opacity="0.4"/><circle cx="309.4" cy="155.8" r="4.3" fill="#16241c" opacity="0.4"/><circle cx="214.6" cy="133.5" r="4.2" fill="#16241c" opacity="0.4"/><circle cx="196.6" cy="160.7" r="3.6" fill="#16241c" opacity="0.4"/><circle cx="134.9" cy="181.4" r="3.1" fill="#16241c" opacity="0.4"/><circle cx="143.4" cy="145.6" r="3.1" fill="#16241c" opacity="0.4"/><circle cx="143.5" cy="193.8" r="2.7" fill="#16241c" opacity="0.4"/><circle cx="285.7" cy="168.3" r="3.2" fill="#16241c" opacity="0.4"/><circle cx="175.8" cy="142.2" r="2.5" fill="#16241c" opacity="0.4"/><circle cx="263.3" cy="160.1" r="4.2" fill="#16241c" opacity="0.4"/><circle cx="238.7" cy="177.2" r="3.1" fill="#16241c" opacity="0.4"/><circle cx="297.2" cy="162.9" r="3.7" fill="#16241c" opacity="0.4"/><circle cx="242.5" cy="169.2" r="3.7" fill="#16241c" opacity="0.4"/><circle cx="181.5" cy="133.7" r="3.7" fill="#16241c" opacity="0.4"/><circle cx="264.4" cy="175.2" r="4.3" fill="#16241c" opacity="0.4"/><circle cx="180.3" cy="162.6" r="3.4" fill="#16241c" opacity="0.4"/><circle cx="301.6" cy="165.1" r="2.9" fill="#16241c" opacity="0.4"/></g>
+    <path d="M54,168 C89.3,127 137.2,118 180,118 C245.6,118 307.9,142.5 344,151 L344,185 C307.9,193.5 245.6,210 180,210 C137.2,210 89.3,200.8 54,168 Z" fill="none" stroke="#4b5566" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- gill cover and lateral line -->
+    <path d="M132.1,132.1 q10,45 -4,80" fill="none" stroke="#4b5566" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M154.8,162 Q220,153 338,162.9" fill="none" stroke="#4b5566" stroke-opacity="0.28" stroke-width="1.6"/>
+
+    <ellipse cx="152.3" cy="182.3" rx="20.2" ry="9" fill="#7d6b96" opacity="0.9" transform="rotate(22 152.3 182.3)"/>
+
+    
+
+    <circle cx="91.8" cy="151" r="8" fill="#f6f2e6"/>
+    <circle cx="91.8" cy="151" r="4.4" fill="#1b1f1a"/>
+    <circle cx="89.6" cy="148.6" r="1.4" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>

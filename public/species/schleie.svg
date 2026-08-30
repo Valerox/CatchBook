@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="schleie-title">
+  <title id="schleie-title">Schleie (Tinca tinca)</title>
+  <defs>
+    <linearGradient id="schleie-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef4f4"/>
+      <stop offset="100%" stop-color="#d7e4e6"/>
+    </linearGradient>
+    <linearGradient id="schleie-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f3a1f"/>
+      <stop offset="52%" stop-color="#9aa86b"/>
+      <stop offset="100%" stop-color="#f4f1e8"/>
+    </linearGradient>
+    <clipPath id="bodyClip"><path d="M58,168 C93.8,104.0 142.5,90 186,90 C247.6,90 306.1,135 340,146 L340,190 C306.1,201 247.6,230 186,230 C142.5,230 93.8,216.4 58,168 Z"/></clipPath>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#schleie-water)"/>
+  <g opacity="0.5" stroke="#9fbcc0" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M28,58 q26,-9 52,0 t52,0"/>
+    <path d="M330,268 q26,-9 52,0 t52,0"/>
+  </g>
+
+  <g color="#2f3a1f">
+    <!-- fins are drawn behind the body so their bases disappear under it -->
+    <g fill="#5f6b3a" opacity="0.92">
+      <path d="M340,146 L420,110 Q402,168 420,226 L340,190 Q354,168 340,146 Z"/>
+      <path d="M156,100.3 Q202.1,56.3 216.5,56.3 Q259.7,63.3 300,100.3 Z"/>
+      
+      <path d="M268,207.0 Q286.6,237.0 292.4,237.0 Q309.8,232.2 326,207.0 Z"/>
+      
+    </g>
+
+    <path d="M58,168 C93.8,104.0 142.5,90 186,90 C247.6,90 306.1,135 340,146 L340,190 C306.1,201 247.6,230 186,230 C142.5,230 93.8,216.4 58,168 Z" fill="url(#schleie-body)"/>
+    
+    <path d="M58,168 C93.8,104.0 142.5,90 186,90 C247.6,90 306.1,135 340,146 L340,190 C306.1,201 247.6,230 186,230 C142.5,230 93.8,216.4 58,168 Z" fill="none" stroke="#2f3a1f" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- gill cover and lateral line -->
+    <path d="M137.4,110.0 q10,70.2 -4,124.8" fill="none" stroke="#2f3a1f" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M160.4,158.6 Q226,144.6 334,161.4" fill="none" stroke="#2f3a1f" stroke-opacity="0.28" stroke-width="1.6"/>
+
+    <ellipse cx="157.8" cy="189.1" rx="20.5" ry="9" fill="#5f6b3a" opacity="0.9" transform="rotate(22 157.8 189.1)"/>
+
+    
+
+    <circle cx="96.4" cy="141.5" r="7.5" fill="#f6f2e6"/>
+    <circle cx="96.4" cy="141.5" r="4.1" fill="#1b1f1a"/>
+    <circle cx="94.3" cy="139.2" r="1.3" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>
