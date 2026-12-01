@@ -33,3 +33,5 @@ tests/.tmp
 *.log
 .vscode
 .idea
+
+start.sh
